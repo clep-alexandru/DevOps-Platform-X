@@ -38,7 +38,11 @@ public class Pipeline {
         updatedAt = LocalDateTime.now();
     }
 
-    // Getteri și setteri
+    public Pipeline() {
+        
+    }
+
+ 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
 
