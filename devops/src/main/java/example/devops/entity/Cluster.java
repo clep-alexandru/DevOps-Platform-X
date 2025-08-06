@@ -1,13 +1,10 @@
-package main.entity;
+package example.devops.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
-
-import org.springframework.cglib.core.Local;
-import org.springframework.data.repository.NoRepositoryBean;
 
 @Entity
 @Table(name = "clusters")

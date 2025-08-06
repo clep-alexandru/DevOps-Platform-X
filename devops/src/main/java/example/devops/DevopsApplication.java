@@ -1,4 +1,5 @@
-package main;
+package example.devops;
+
 
 import io.fabric8.kubernetes.client.KubernetesClient;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,8 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.CommandLineRunner;
 
 @SpringBootApplication
-public class DevopsApplication implements CommandLineRunner {
-
+public class DevopsApplication {
 	@Autowired
 	private KubernetesClient kubernetesClient;
 
@@ -16,9 +16,6 @@ public class DevopsApplication implements CommandLineRunner {
 		SpringApplication.run(DevopsApplication.class, args);
 	}
 
-	@Override
-	public void run(String... args) {
-		System.out.println("The cluster version is:" + kubernetesClient.getKubernetesVersion());
-	}
+	
 
 }

@@ -1,4 +1,4 @@
-package main.entity;
+package  example.devops.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -11,6 +11,10 @@ public class PipelineLog {
     @Id
     @GeneratedValue
     private UUID id;
+
+    @ManyToOne
+    @JoinColumn(name = "pipeline_run_id")
+    private PipelineRun pipelineRun;
 
     @ManyToOne
     @JoinColumn(name = "pipeline_id", nullable = false)
@@ -27,10 +31,6 @@ public class PipelineLog {
         createdAt = LocalDateTime.now();
     }
 
-    public PipelineLog() {
-        
-    }
-
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
 
@@ -41,4 +41,8 @@ public class PipelineLog {
     public void setMessage(String message) { this.message = message; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public PipelineRun getPipelineRun() { return pipelineRun; }
+    public void setPipelineRun(PipelineRun pipelineRun) { this.pipelineRun = pipelineRun; } 
 }

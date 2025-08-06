@@ -1,6 +1,6 @@
-package main.repository;
+package  example.devops.repository;
 
-import entity.Pipeline;
+import  example.devops.entity.Pipeline;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;

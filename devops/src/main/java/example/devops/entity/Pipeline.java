@@ -1,7 +1,8 @@
-package main.entity;
+package  example.devops.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import jakarta.validation.constraints.NotBlank;
 import java.util.UUID;
 
 @Entity

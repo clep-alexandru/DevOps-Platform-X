@@ -1,8 +1,7 @@
-package main.entity;
+package  example.devops.entity;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 import java.util.List;
@@ -23,14 +22,17 @@ public class PipelineRun {
     private String stage;  //BUILD, TEST, DEPLOY
     private Integer progress; //0-100
     private String commitHash;
-    private String autor;
+    private String author;
     private Integer duration; //seconds
+
+    @OneToMany(mappedBy = "pipelineRun", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PipelineLog> logs;
 
     @Column(name = "started_at", nullable = false)
     private LocalDateTime startedAt;
 
     @Column(name = "finished_at")
-    private LocalDateTime finishedAt;
+    private LocalDateTime completedAt;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
@@ -48,8 +50,8 @@ public class PipelineRun {
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
-        if (finishedAt == null) {
-            finishedAt = LocalDateTime.now();
+        if (completedAt == null) {
+            completedAt = LocalDateTime.now();
         }
     }
 
