@@ -1,0 +1,85 @@
+package main.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.cglib.core.Local;
+import org.springframework.data.repository.NoRepositoryBean;
+
+@Entity
+@Table(name = "clusters")
+public class Cluster {
+
+    @Id
+    @GeneratedValue
+    private UUID id;
+
+    @NotBlank
+    private String endpoint;
+
+    @NotBlank
+    @Column(nullable = false, unique = true)
+    private String name;
+
+    private String status;
+    private Integer nodes;
+    private Integer pods;
+    private Integer cpuUsage;
+    private Integer memoryUsage;
+    private Integer diskUsage;
+
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "cluster", cascade = CascadeType.ALL)
+    private List<Pipeline> pipelines;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id;}
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name;}
+
+    public String getStatus() { return status;}
+    public void setStatus(String status) { this.status = status;}
+
+    public Integer getNodes() { return nodes; }
+    public void setNodes(Integer nodes) { this.nodes = nodes; }
+
+    public Integer getPods() { return pods; }
+    public void setPods(Integer pods) { this.pods = pods; }
+
+    public Integer getCpuUsage() { return cpuUsage; }
+    public void setCpuUsage(Integer cpuUsage) { this.cpuUsage = cpuUsage; }
+
+    public Integer getMemoryUsage() { return memoryUsage; }
+    public void setMemoryUsage(Integer memoryUsage) { this.memoryUsage = memoryUsage; }
+
+    public Integer getDiskUsage() { return diskUsage; }
+    public void setDiskUsage(Integer diskUsage) { this.diskUsage = diskUsage; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    
+    public List<Pipeline> getPipelines() { return pipelines; }
+    public void setPipelines(List<Pipeline> pipelines) { this.pipelines = pipelines; }
+    
+}
