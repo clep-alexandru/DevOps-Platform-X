@@ -21,6 +21,8 @@ public class Cluster {
     @Column(nullable = false, unique = true)
     private String name;
 
+    @Column(length = 1000)
+    private String token;
     private String status;
     private Integer nodes;
     private Integer pods;
@@ -64,6 +66,12 @@ public class Cluster {
 
     public Integer getNodes() { return nodes; }
     public void setNodes(Integer nodes) { this.nodes = nodes; }
+
+    public String getEndpoint() { return endpoint; }
+    public void setEndpoint(String endpoint) { this.endpoint = endpoint; }
+
+    public String getToken() { return token; }
+    public void setToken(String token) { this.token = token; }
 
     public Integer getPods() { return pods; }
     public void setPods(Integer pods) { this.pods = pods; }

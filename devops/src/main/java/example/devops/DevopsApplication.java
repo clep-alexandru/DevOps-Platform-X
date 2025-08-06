@@ -9,13 +9,9 @@ import org.springframework.boot.CommandLineRunner;
 
 @SpringBootApplication
 public class DevopsApplication {
-	@Autowired
-	private KubernetesClient kubernetesClient;
 
 	public static void main(String[] args) {
 		SpringApplication.run(DevopsApplication.class, args);
 	}
-
-	
 
 }
