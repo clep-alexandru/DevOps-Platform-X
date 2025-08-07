@@ -16,7 +16,7 @@ public class Pipeline {
     @NotBlank
     private String name;
 
-    private String status;
+    private PipelineStatus status;
 
     @ManyToOne
     @JoinColumn(name = "cluster_id", nullable = false)
@@ -50,8 +50,8 @@ public class Pipeline {
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public PipelineStatus getStatus() { return status; }
+    public void setStatus(PipelineStatus status) { this.status = status; }
 
     public Cluster getCluster() { return cluster; }
     public void setCluster(Cluster cluster) { this.cluster = cluster; }

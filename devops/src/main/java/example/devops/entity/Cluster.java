@@ -24,12 +24,9 @@ public class Cluster {
     @Column(length = 1000)
     private String token;
     private String status;
-    private Integer nodes;
-    private Integer pods;
     private Integer cpuUsage;
     private Integer memoryUsage;
     private Integer diskUsage;
-
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
@@ -39,6 +36,12 @@ public class Cluster {
 
     @OneToMany(mappedBy = "cluster", cascade = CascadeType.ALL)
     private List<Pipeline> pipelines;
+
+    @OneToMany(mappedBy = "cluster", cascade = CascadeType.ALL)
+    private List<Node> nodesList;
+
+    @OneToMany(mappedBy = "cluster", cascade = CascadeType.ALL)
+    private List<Pod> podsList;
 
     @PrePersist
     protected void onCreate() {
@@ -64,17 +67,11 @@ public class Cluster {
     public String getStatus() { return status;}
     public void setStatus(String status) { this.status = status;}
 
-    public Integer getNodes() { return nodes; }
-    public void setNodes(Integer nodes) { this.nodes = nodes; }
-
     public String getEndpoint() { return endpoint; }
     public void setEndpoint(String endpoint) { this.endpoint = endpoint; }
 
     public String getToken() { return token; }
     public void setToken(String token) { this.token = token; }
-
-    public Integer getPods() { return pods; }
-    public void setPods(Integer pods) { this.pods = pods; }
 
     public Integer getCpuUsage() { return cpuUsage; }
     public void setCpuUsage(Integer cpuUsage) { this.cpuUsage = cpuUsage; }
@@ -90,5 +87,11 @@ public class Cluster {
     
     public List<Pipeline> getPipelines() { return pipelines; }
     public void setPipelines(List<Pipeline> pipelines) { this.pipelines = pipelines; }
-    
+
+    public List<Node> getNodesList() { return nodesList;}
+    public void setNodesList(List<Node> nodesList) { this.nodesList = nodesList;}
+
+    public List<Pod> getPodsList() { return podsList; }
+    public void setPodsList(List<Pod> podsList) { this.podsList = podsList; }
+
 }

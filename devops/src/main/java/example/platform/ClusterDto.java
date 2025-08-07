@@ -1,5 +1,7 @@
 package example.platform;
 
+import example.devops.entity.Pod;
+import example.devops.entity.Node;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -16,8 +18,8 @@ public class ClusterDto {
     private String name;
 
     private String status;
-    private Integer nodes;
-    private Integer pods;
+    private List<Node> nodesList;
+    private List<Pod> podsList;
     private Integer cpuUsage;
     private String token;
     private Integer memoryUsage;
@@ -47,11 +49,11 @@ public class ClusterDto {
     public String getStatus() { return status;}
     public void setStatus(String status) { this.status = status;}
 
-    public Integer getNodes() { return nodes; }
-    public void setNodes(Integer nodes) { this.nodes = nodes; }
+    public List<Node> getNodesList() { return nodesList; }
+    public void setNodesList(List<Node> nodes) { this.nodesList = nodes; }
 
-    public Integer getPods() { return pods; }
-    public void setPods(Integer pods) { this.pods = pods; }
+    public List<Pod> getPodsList() { return podsList; }
+    public void setPodsList(List<Pod> pods) { this.podsList = pods; }
 
     public Integer getCpuUsage() { return cpuUsage; }
     public void setCpuUsage(Integer cpuUsage) { this.cpuUsage = cpuUsage; }
