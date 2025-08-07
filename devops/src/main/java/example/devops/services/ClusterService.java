@@ -3,8 +3,6 @@ package example.devops.services;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import io.fabric8.kubernetes.api.model.Node;
-import io.fabric8.kubernetes.api.model.Pod;
 import io.fabric8.kubernetes.client.Config;
 import io.fabric8.kubernetes.client.ConfigBuilder;
 import io.fabric8.kubernetes.client.KubernetesClient;
@@ -28,6 +26,13 @@ public class ClusterService {
 
     @Autowired
     private ClusterRepository clusterRepository;
+
+    @Autowired
+    private NodeService nodeService;
+
+    @Autowired
+    private PodService podService;
+
 
     public List<Cluster> getAllClusters() {
         return clusterRepository.findAll();
@@ -94,12 +99,12 @@ public class ClusterService {
         public void initializeClusterMonitoring(Cluster cluster) {
     
             try {
-                Thread.ofVirtual().start(() -> {
+                 new Thread(() -> {
                     updateClusterMetrics(cluster);
                     cluster.setStatus("connected");
                     clusterRepository.save(cluster);
+                }).start();
 
-                });
             } catch (Exception e) {
                 logger.error("Eroare la initializarea monitorizarii clusterului: {}", cluster.getName(), e);
             
@@ -113,8 +118,11 @@ public class ClusterService {
         try {
             KubernetesClient client = buildClient(cluster.getEndpoint(), cluster.getToken());
 
-            List<Node> nodes = client.nodes().list().getItems();
-            List<Pod> pods = client.pods().inAnyNamespace().list().getItems();
+             nodeService.syncNodesFromKubernetes(cluster, client);
+             podService.syncPodsFromKubernetes(cluster, client);
+             
+            cluster.setNodesList(nodeService.getNodesByClusterId(cluster.getId()));
+            cluster.setPodsList(podService.getPodsByClusterId(cluster.getId()));
 
             clusterRepository.save(cluster);
 
@@ -133,5 +141,7 @@ public class ClusterService {
 
         return new KubernetesClientBuilder().withConfig(config).build();
     }
+
+    
     
 }

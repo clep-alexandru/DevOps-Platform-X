@@ -16,6 +16,7 @@ public class Pipeline {
     @NotBlank
     private String name;
 
+    @Enumerated(EnumType.STRING)
     private PipelineStatus status;
 
     @ManyToOne
