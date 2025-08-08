@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "nodes")
@@ -47,12 +48,13 @@ public class Node {
     @Column(name = "label_value")
     private Map<String, String> labels;
     
-    
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cluster_id")
+    @JsonIgnore
     private Cluster cluster;
     
     @OneToMany(mappedBy = "node", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Pod> pods;
     
     @Column(name = "created_at")

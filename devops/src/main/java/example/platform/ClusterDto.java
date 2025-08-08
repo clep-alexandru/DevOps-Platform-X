@@ -1,7 +1,5 @@
 package example.platform;
 
-import example.devops.entity.Pod;
-import example.devops.entity.Node;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,8 +16,10 @@ public class ClusterDto {
     private String name;
 
     private String status;
-    private List<Node> nodesList;
-    private List<Pod> podsList;
+    
+    private List<NodeDto> nodesList;
+    private List<PodDto> podsList;
+    
     private Integer cpuUsage;
     private String token;
     private Integer memoryUsage;
@@ -29,6 +29,7 @@ public class ClusterDto {
     private List<PipelineDto> pipelines;
 
     public ClusterDto() {}
+    
     public ClusterDto(String name, String endpoint) {
         this.name = name;
         this.endpoint = endpoint;
@@ -49,11 +50,11 @@ public class ClusterDto {
     public String getStatus() { return status;}
     public void setStatus(String status) { this.status = status;}
 
-    public List<Node> getNodesList() { return nodesList; }
-    public void setNodesList(List<Node> nodes) { this.nodesList = nodes; }
+    public List<NodeDto> getNodesList() { return nodesList; }
+    public void setNodesList(List<NodeDto> nodes) { this.nodesList = nodes; }
 
-    public List<Pod> getPodsList() { return podsList; }
-    public void setPodsList(List<Pod> pods) { this.podsList = pods; }
+    public List<PodDto> getPodsList() { return podsList; }
+    public void setPodsList(List<PodDto> pods) { this.podsList = pods; }
 
     public Integer getCpuUsage() { return cpuUsage; }
     public void setCpuUsage(Integer cpuUsage) { this.cpuUsage = cpuUsage; }
@@ -65,9 +66,13 @@ public class ClusterDto {
     public void setDiskUsage(Integer diskUsage) { this.diskUsage = diskUsage; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
+    
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    
     public LocalDateTime getUpdatedAt() { return updatedAt; }
+    
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
     
     public List<PipelineDto> getPipelines() { return pipelines; }
     public void setPipelines(List<PipelineDto> pipelines) { this.pipelines = pipelines; }
-    
 }

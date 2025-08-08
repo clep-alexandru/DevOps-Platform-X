@@ -134,13 +134,6 @@ public class PodService {
         dto.setHostIP(pod.getHostIP());
         dto.setRestartCount(pod.getRestartCount());
         dto.setLabels(pod.getLabels());
-        dto.setCreatedAt(pod.getCreatedAt());
-        dto.setUpdatedAt(pod.getUpdatedAt());
-
-        if (pod.getNode() != null) {
-            dto.setNodeName(pod.getNode().getName());
-        }
-
         return dto;
     }
 }

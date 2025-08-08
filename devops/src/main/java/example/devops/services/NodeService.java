@@ -112,8 +112,6 @@ public class NodeService {
         dto.setMemoryAllocatable(node.getMemoryAllocatable());
         dto.setStorageAllocatable(node.getStorageAllocatable());
         dto.setLabels(node.getLabels());
-        dto.setCreatedAt(node.getCreatedAt());
-        dto.setUpdatedAt(node.getUpdatedAt());
         return dto;
     }
 

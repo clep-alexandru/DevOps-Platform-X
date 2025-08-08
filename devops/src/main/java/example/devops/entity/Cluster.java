@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 @Entity
 @Table(name = "clusters")
 public class Cluster {
@@ -38,6 +40,7 @@ public class Cluster {
     private List<Pipeline> pipelines;
 
     @OneToMany(mappedBy = "cluster", cascade = CascadeType.ALL)
+    @JsonManagedReference
     private List<Node> nodesList;
 
     @OneToMany(mappedBy = "cluster", cascade = CascadeType.ALL)

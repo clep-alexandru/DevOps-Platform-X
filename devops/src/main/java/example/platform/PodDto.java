@@ -1,28 +1,25 @@
 package example.platform;
 
-import java.util.UUID;
-import java.time.LocalDateTime;
 import java.util.Map;
-import jakarta.validation.constraints.NotBlank;
+import java.util.UUID;
 
 public class PodDto {
     
     private UUID id;
-
-    @NotBlank(message = "Numele nu poate sa fie gol!")
     private String name;
-
     private String namespace;
-    private String phase; // Pending, Running, etc.
-    private String status; 
+    private String phase;
+    private String status;
     private String podIP;
     private String hostIP;
     private Integer restartCount;
-    private String nodeName;
     private Map<String, String> labels;
-    private LocalDateTime updatedAt;
-    private LocalDateTime createdAt;
-
+    
+    private UUID clusterId;
+    private UUID nodeId;
+    
+    public PodDto() {}
+    
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     
@@ -50,16 +47,9 @@ public class PodDto {
     public Map<String, String> getLabels() { return labels; }
     public void setLabels(Map<String, String> labels) { this.labels = labels; }
     
-    public String getNodeName() { return nodeName; }
-    public void setNodeName(String nodeName) { this.nodeName = nodeName; }
-        
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
-
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
-
-}
-
-
+    public UUID getClusterId() { return clusterId; }
+    public void setClusterId(UUID clusterId) { this.clusterId = clusterId; }
     
+    public UUID getNodeId() { return nodeId; }
+    public void setNodeId(UUID nodeId) { this.nodeId = nodeId; }
+}
