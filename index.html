@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevOps Platform X - Dashboard</title>
+    <link rel="icon" href="/favicon.ico">
+    <style>
+      :root { --bg:#0b1220; --card:#121a2b; --muted:#8ea0bd; --text:#e7efff; --accent:#4da3ff; }
+      html,body,#root { height: 100%; }
+      body { margin:0; background: var(--bg); color: var(--text); font-family: ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+      .nav { display:flex; gap:8px; flex-wrap: wrap; }
+      .btn { background: var(--card); border:1px solid #1f2a44; color: var(--text); padding:10px 14px; border-radius:12px; cursor:pointer; }
+      .btn.active, .btn:hover { border-color: var(--accent); }
+      .card { background: var(--card); border:1px solid #1f2a44; border-radius:16px; padding:16px; }
+      .grid { display:grid; gap:16px; grid-template-columns: repeat(12, 1fr); }
+      @media (max-width: 1024px){ .grid { grid-template-columns: repeat(8, 1fr);} }
+      @media (max-width: 640px){ .grid { grid-template-columns: repeat(4, 1fr);} }
+      table { width:100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 10px; border-bottom: 1px solid #1f2a44; }
+      th { color: var(--muted); font-weight: 600; }
+      .pill { border:1px solid #1f2a44; padding:2px 8px; border-radius:999px; font-size:12px; }
+      .status-up { color: #34d399; }
+      .status-down { color: #f87171; }
+      input, select { background: #0e1626; border:1px solid #1f2a44; color: var(--text); padding:8px 10px; border-radius:10px; }
+      .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+      .footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+      a { color: var(--accent); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
