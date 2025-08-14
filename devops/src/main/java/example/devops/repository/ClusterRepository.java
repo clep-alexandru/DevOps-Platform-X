@@ -16,4 +16,7 @@ public interface ClusterRepository extends JpaRepository<Cluster, UUID> {
 
     List<Cluster> findByStatus(String status);
 
+    @Query("select c.id from Cluster c")
+    List<UUID> findAllIds();
+
 }

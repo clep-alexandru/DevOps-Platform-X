@@ -18,6 +18,7 @@ public interface PodRepository extends JpaRepository<Pod,  UUID>{
     List<Pod> findByNodeId(UUID nodeId);
     List<Pod> findByNamespace(String namespace);
     List<Pod> findByStatus(String status);
+    void deleteByName(String name);
     
     @Query("SELECT p FROM Pod p WHERE p.cluster.id = :clusterId AND p.namespace = :namespace")
     List<Pod> findByClusterIdAndNamespace(@Param("clusterId") UUID clusterId, @Param("namespace") String namespace);

@@ -14,6 +14,7 @@ public class Cluster {
 
     @Id
     @GeneratedValue
+    @Column(columnDefinition = "BINARY(16)")
     private UUID id;
 
     @NotBlank
@@ -23,8 +24,10 @@ public class Cluster {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @Column(length = 1000)
+    @Lob
+    @Column(columnDefinition = "TEXT")
     private String token;
+
     private String status;
     private Integer cpuUsage;
     private Integer memoryUsage;

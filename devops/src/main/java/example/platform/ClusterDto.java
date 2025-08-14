@@ -1,6 +1,7 @@
 package example.platform;
 
 import jakarta.validation.constraints.NotBlank;
+import example.devops.entity.Cluster;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -75,4 +76,22 @@ public class ClusterDto {
     
     public List<PipelineDto> getPipelines() { return pipelines; }
     public void setPipelines(List<PipelineDto> pipelines) { this.pipelines = pipelines; }
+
+   public static ClusterDto fromEntity(Cluster cluster) {
+    if (cluster == null) return null;
+    ClusterDto dto = new ClusterDto();
+    dto.setId(cluster.getId());
+    dto.setName(cluster.getName());
+    dto.setEndpoint(cluster.getEndpoint());
+    dto.setStatus(cluster.getStatus());
+    dto.setCpuUsage(cluster.getCpuUsage());
+    dto.setMemoryUsage(cluster.getMemoryUsage());
+    dto.setDiskUsage(cluster.getDiskUsage());
+    dto.setToken(cluster.getToken());
+    dto.setCreatedAt(cluster.getCreatedAt());
+    dto.setUpdatedAt(cluster.getUpdatedAt());
+    // NU setăm pipelines/nodesList/podsList aici ca să nu declanșăm LazyInitializationException
+    return dto;
+}
+
 }

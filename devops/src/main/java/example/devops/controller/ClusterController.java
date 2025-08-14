@@ -33,7 +33,6 @@ public class ClusterController {
     @GetMapping("/{id}")
     public ResponseEntity<ClusterDto> getClusterById(@PathVariable UUID id) {
         try {
-            // Folosim metoda care returnează DTO
             Optional<ClusterDto> cluster = clusterService.getClusterDtoById(id);
             
             if (cluster.isPresent()) {

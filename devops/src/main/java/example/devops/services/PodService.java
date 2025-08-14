@@ -5,8 +5,12 @@ import example.devops.repository.NodeRepository;
 import example.devops.entity.Cluster;
 import example.devops.entity.Pod;
 import example.platform.PodDto;
-
+import io.fabric8.kubernetes.api.model.StatusDetails;
+import io.fabric8.kubernetes.client.Config;
+import io.fabric8.kubernetes.client.ConfigBuilder;
 import io.fabric8.kubernetes.client.KubernetesClient;
+import io.fabric8.kubernetes.client.KubernetesClientBuilder;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -54,8 +58,6 @@ public class PodService {
     public Integer getPodCountByNode(UUID nodeId) {
         return podRepository.findByNodeId(nodeId).size();
     }
-
-    
 
     public void syncPodsFromKubernetes(Cluster cluster, KubernetesClient client) {
         try {
@@ -135,5 +137,29 @@ public class PodService {
         dto.setRestartCount(pod.getRestartCount());
         dto.setLabels(pod.getLabels());
         return dto;
+    }
+
+    private KubernetesClient buildClient(String endpoint, String token) {
+        Config config = new ConfigBuilder()
+                .withMasterUrl(endpoint)
+                .withOauthToken(token)
+                .withTrustCerts()
+                .build();
+
+        return new KubernetesClientBuilder().withConfig(config).build();
+    }
+
+    public boolean DeletePod(Cluster cluster, String namespace, String podName) {
+        try {
+            KubernetesClient client = buildClient(cluster.getEndpoint(), cluster.getToken()) ;
+            List<StatusDetails> statusDetails = client.pods().inNamespace(namespace)
+                    .withName(podName).delete();
+            podRepository.deleteByName(podName);
+
+            return statusDetails != null && !statusDetails.isEmpty();
+        } catch (Exception e) {
+            throw new RuntimeException("Nu am putut sterge pod-ul: " + e.getMessage(), e);
+        }
+
     }
 }

@@ -49,11 +49,12 @@ public class ClusterService {
         return clusterRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Clusterul nu a fost gasit pe baza id-ului: " + id));
     }
-
+    
     public Cluster createCluster(Cluster cluster) {
-        initializeClusterMonitoring(cluster);
-        return clusterRepository.save(cluster);
-    }
+    Cluster saved = clusterRepository.saveAndFlush(cluster);
+    initializeClusterMonitoring(saved.getId());            
+    return saved;
+}
 
     public Cluster updateCluster(UUID id, Cluster clusterDetails) {
         return clusterRepository.findById(id)
@@ -78,6 +79,9 @@ public class ClusterService {
             cluster.setStatus(status);
             clusterRepository.save(cluster);
         });
+    }
+       public List<UUID> getAllClusterIds() {
+        return clusterRepository.findAllIds();
     }
 
     public List<ClusterDto> getAllClustersDto() {
@@ -178,18 +182,21 @@ public class ClusterService {
         return cluster;
     }
 
-    public void initializeClusterMonitoring(Cluster cluster) {
-        try {
-             new Thread(() -> {
-                updateClusterMetrics(cluster);
-                cluster.setStatus("connected");
-                clusterRepository.save(cluster);
-            }).start();
+  public void initializeClusterMonitoring(UUID clusterId) {
+    try {
+        new Thread(() -> {
+            Cluster persisted = clusterRepository.findById(clusterId)
+                .orElseThrow(() -> new RuntimeException("Cluster negasit: " + clusterId));
 
-        } catch (Exception e) {
-            logger.error("Eroare la initializarea monitorizarii clusterului: {}", cluster.getName(), e);
-        }
+            updateClusterMetrics(persisted);
+            persisted.setStatus("connected");
+            clusterRepository.save(persisted);
+        }).start();
+    } catch (Exception e) {
+        logger.error("Eroare la initializarea monitorizarii clusterului: {}", clusterId, e);
     }
+}
+
 
     private void updateClusterMetrics(Cluster cluster) {
         try {
@@ -217,4 +224,6 @@ public class ClusterService {
 
         return new KubernetesClientBuilder().withConfig(config).build();
     }
+
+
 }
